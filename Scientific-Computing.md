@@ -5,7 +5,7 @@
     - Representing billion to cents already need 1e11.
     - Need 1e2 at the end for rounding.
     - Only 1e3 left for computation. Barely enough.
-- Don't use FP80 (a.k.a. long double in some compiler), unless you can ensure its availability and use it only for generating non-critical ground-truth for testing.
+- Don't use FP80 (a.k.a. `long double` in some compiler), unless you can ensure its availability and use it only for generating non-critical ground-truth for testing. Recommend to have a sizeof check before using.
 - For any GPU-related part, usually stick to FP32.
     - Most GeForce cards these days (e.g. Ampere) only has 1/64 FPU for FP64, and no TensorCore support. It may not be much faster than threaded CPU code.
     - Neural network does not care about precision, FP64 won't help. PyTorch AMP, which move some computation to FP16, is also allowed if you know how to use it.
