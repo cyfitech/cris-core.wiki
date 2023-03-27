@@ -19,4 +19,4 @@
 
 以上ISO均可直接dd成引导盘，用`lsblk`确认U盘设备名后，`sudo dd if=<iso> of=/dev/<usb_drive> bs=1048576 status=progress`。
 引导盘大概率不支持UEFI，需用Legacy BIOS启动。
-不支持CPU的Extended APIC，会在引导初期卡死或kernel panic，需在BIOS里关闭。
+不支持CPU的Extended APIC (x2APIC)，会在引导初期卡死或kernel panic，需在BIOS里关闭。
